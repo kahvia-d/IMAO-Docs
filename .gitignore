@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.vscode/
+.idea/
+Thumbs.db
+
+# Cached illustrations from the main project
+/public/hero.webp
+/public/route.webp
