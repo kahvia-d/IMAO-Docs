@@ -1,0 +1,44 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import Icon from './Icon.astro';
+import '@fontsource/caprasimo/latin-400.css';
+const base = import.meta.env.BASE_URL;
+const {hasSidebar, entry} = Astro.locals.starlightRoute;
+const tabs = [
+  ['首页',''], ['使用文档','start/intro/'], ['更新日志','more/updates/'], ['社区与反馈','more/community/'],
+];
+const current = !hasSidebar ? '' : tabs.slice(2).find(([,path]) => path === entry.id + '/')?.[1] ?? tabs[1][1];
+---
+<div class="topbar">
+  <a class="wordmark" href={base}><img src={base+'imao.png'} alt="" width="37" height="37" />IMAO</a>
+  <nav class="sections" aria-label="网站导航">
+    {tabs.map(([label,path]) => <a href={base+path} aria-current={path===current?'location':undefined}>{label}</a>)}
+  </nav>
+  <div class="actions">
+    <Search />
+    <button id="switch-theme" aria-label="切换主题" title="切换深浅主题">
+      <span class="when-dark"><Icon name="sun" size={21}/></span><span class="when-light"><Icon name="moon"/></span>
+    </button>
+    <a class="github" href="https://github.com/kahvia-d/IMAO" aria-label="GitHub 项目仓库" title="GitHub"><Icon name="github" size={22}/></a>
+    {!hasSidebar && <details class="mobile-nav">
+      <summary aria-label="打开导航"><Icon name="menu"/></summary>
+      <nav aria-label="移动导航">{tabs.map(([label,path])=><a href={base+path}>{label}</a>)}
+      <a href="https://github.com/kahvia-d/IMAO">GitHub</a></nav>
+    </details>}
+  </div>
+</div>
+<script>
+  const theme = document.getElementById('switch-theme')!;
+  theme.addEventListener('click', () => {
+    const value = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = value;
+    try { localStorage.setItem('imao-theme', value); } catch {}
+  });
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  if (menu) {
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; });
+  }
+</script>

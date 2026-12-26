@@ -1,0 +1,108 @@
+---
+import Icon from './Icon.astro';
+import '../styles/home.css';
+const base = import.meta.env.BASE_URL;
+const github = 'https://github.com/kahvia-d/';
+const gallery = [
+  ['大地图点位', 'map-markers.jpg', '在大地图上查看筛选后的宝箱与采集物'],
+  ['小地图导航', 'minimap-navigation.jpg', '跑图时，小地图上的路线随角色位置更新'],
+  ['路线规划', 'map-plan.jpg', '在地图工具台框选目标，生成路线预览'],
+  ['场景锚点', 'navigation.jpg', '在画面中查看宝箱方向与距离（Windows 实验性功能）'],
+];
+const guides = [
+  ['地图点位覆盖','在游戏的大地图和小地图上查看附近目标，点开标记就能读图文攻略。','windows/basics/'],
+  ['筛选与探索进度','按宝箱、采集物或养成材料筛选。收集后标记完成，回头只找漏掉的点。','windows/filters/'],
+  ['路线规划与导航','框选一片区域，预览收集顺序。也可以手绘路线，分享给一起跑图的朋友。','windows/routes/'],
+  ['记录本与同步','为不同账号各建一本记录。国服玩家可绑定库街区，在电脑和手机上同步点位进度。','sync/kuro/'],
+];
+---
+<div class="home">
+  <section class="hero-field" aria-labelledby="_top">
+    <svg class="contours" viewBox="0 0 920 600" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+      {Array.from({length:33},(_,i)=><path d={`M ${-350+i*23} -30 c -80 125 125 92 68 203 s-284 72 -263 198 s290 50 353 156 s-20 135 -40 153`}/>)}
+    </svg>
+    <div class="art"><img src={base+'media/hero.webp'} width="2000" height="750" fetchpriority="high" alt="小 i 手持地图，跟着纸飞机出发"/></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><Icon name="compass" size={17}/> WUTHERING WAVES <i></i> MAP COMPANION</div>
+        <h1 id="_top"><span class="brand">IMAO<svg viewBox="0 0 40 47" aria-hidden="true"><path d="M21 0Q22 20 40 22Q23 23 20 47Q18 25 0 23Q18 20 21 0" /></svg></span>鸣潮地图探索助手</h1>
+        <p>把库街区点位叠在游戏的大地图和小地图上。<br/>找宝箱、跑路线、记进度，不用来回切屏。</p>
+        <div class="downloads">
+          <a href={github+'IMAO/releases/latest'}><Icon name="windows" size={18}/>Windows 下载</a>
+          <a href={github+'IMAO-Pocket-Releases/releases/latest'}><Icon name="android" size={23}/>Android 下载</a>
+        </div>
+        <div class="start-links"><a href={base+'start/first-run/'}><Icon name="book" size={17}/>快速开始 <Icon name="arrow" size={17}/></a>
+          <a href={base+'start/install/'}>安装说明与其他下载方式</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="airmail"></div>
+  <section class="showcase wrap" aria-label="Windows 游戏内实景">
+    <div class="section-head">
+      <h2>游戏内实景</h2>
+      <div class="gallery-options" role="group" aria-label="切换实景">
+        {gallery.map(([title],i)=><button aria-pressed={i===0?'true':'false'}>{title}</button>)}
+      </div>
+    </div>
+    <div class="frames">
+      {gallery.map(([title,img,alt],i)=><figure hidden={i!==0}>
+        <button class="shot" aria-label={'放大查看'+title}><img loading={i?'lazy':'eager'} src={base+'media/'+img} alt={alt} /><span><Icon name="zoom"/></span></button>
+        <figcaption><span>{alt}</span><small>WINDOWS &nbsp; / &nbsp; 0{i+1} — 04</small></figcaption>
+      </figure>)}
+    </div>
+    <dialog class="viewer" aria-label="实景大图">
+      <button aria-label="关闭大图"><Icon name="close" size={25}/></button>
+      <img alt=""/>
+    </dialog>
+  </section>
+  <section class="guide wrap">
+    <div class="section-head"><h2>探索指南</h2><a href={base+'start/intro/'}>全部文档 <Icon name="arrow" size={18}/></a></div>
+    <div class="guide-body">
+      <div class="guide-list">{guides.map(([title,blurb,path],i)=>
+        <a href={base+path}><span>0{i+1}</span><div><h3>{title}</h3><p>{blurb}</p></div><Icon name="arrow"/></a>)}
+      </div>
+      <div class="field-note">
+        <img loading="lazy" src={base+'media/route.webp'} width="2000" height="746" alt="乘霄山收集路线手绘示意"/>
+        <h3>用手机跑图？</h3>
+        <p>在 IMAO Pocket 里开启悬浮窗和录屏授权，回到游戏，横屏打开一次大地图。</p>
+        <a href={base+'android/permissions/'}>Android 安装与权限 <Icon name="arrow" size={18}/></a>
+      </div>
+    </div>
+  </section>
+  <footer class="bottom">
+    <div class="wrap">
+      <div class="community">
+        <h2>玩家社区</h2>
+        <a href={base+'more/community/'}>QQ 交流群 <Icon name="arrow" size={16}/></a>
+        <a href={base+'more/faq/'}>常见问题</a>
+        <a href={github+'IMAO/issues'}>Windows 反馈 <Icon name="out" size={15}/></a>
+        <a href={github+'IMAO-Pocket-Releases/issues'}>Android 反馈 <Icon name="out" size={15}/></a>
+      </div>
+      <div class="credits">
+        <p>IMAO 是非官方社区工具，与库洛游戏及库街区无隶属或授权关系。游戏及第三方素材归各自权利人所有。</p>
+        <a href={github+'IMAO'}>Windows 源码 · GPL-3.0</a><a href={base+'more/about/'}>关于项目</a>
+      </div>
+    </div>
+  </footer>
+</div>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.gallery-options button');
+  const frames = document.querySelectorAll<HTMLElement>('.frames figure');
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const large = viewer.querySelector('img')!;
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((item,i) => {
+        item.setAttribute('aria-pressed', String(i === index));
+        frames[i].hidden = i !== index;
+      });
+    });
+    frames[index].querySelector('button')!.addEventListener('click', () => {
+      const image = frames[index].querySelector('img')!;
+      large.src = image.src;
+      large.alt = image.alt;
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', () => viewer.close());
+</script>

@@ -9,7 +9,4 @@ dist/
 .vscode/
 .idea/
 Thumbs.db
-
-# Cached illustrations from the main project
-/public/hero.webp
-/public/route.webp
+.qa/

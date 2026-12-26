@@ -8,15 +8,17 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "predev": "node assets.mjs",
-    "prebuild": "node assets.mjs",
     "dev": "astro dev",
     "build": "astro build && node check.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.0",
     "@astrojs/starlight": "0.43.4",
-    "astro": "7.3.6",
-    "sharp": "0.35.3"
+    "@fontsource/caprasimo": "6.0.0",
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "parse5": "8.1.1"
   }
 }
